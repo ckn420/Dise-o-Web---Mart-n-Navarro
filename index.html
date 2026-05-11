@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diseño Web — Editores y Entornos de Trabajo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1ec;
+    --bg-deep: #ebe6dd;
+    --ink: #14110f;
+    --ink-soft: #4a4540;
+    --accent: #d94f1e;
+    --accent-deep: #b03d12;
+    --line: #1411101a;
+    --paper: #faf8f4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+  }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    background: rgba(244, 241, 236, 0.7);
+    border-bottom: 1px solid var(--line);
+    animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    font-style: italic;
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    padding: 8rem 2.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-meta span { display: flex; align-items: center; gap: 0.5rem; }
+  .hero-meta .dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(3rem, 9vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 .word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .hero h1 .word:nth-child(1) { animation-delay: 0.5s; }
+  .hero h1 .word:nth-child(2) { animation-delay: 0.65s; }
+  .hero h1 .word:nth-child(3) {
+    animation-delay: 0.8s;
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 4rem;
+    align-items: end;
+  }
+
+  .hero-desc {
+    max-width: 480px;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    opacity: 0;
+    animation: fadeUp 1s 1s forwards;
+  }
+
+  .hero-scroll {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .hero-scroll .arrow {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 1.5rem;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* Decorative circle */
+  .hero-circle {
+    position: absolute;
+    right: -8rem; top: 20%;
+    width: 32rem; height: 32rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: spin 60s linear infinite;
+  }
+
+  .hero-circle::before {
+    content: '';
+    position: absolute;
+    inset: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+
+  .hero-circle::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ============ SECTIONS ============ */
+  section {
+    padding: 8rem 2.5rem;
+    position: relative;
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    margin-bottom: 5rem;
+    align-items: baseline;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 4.5vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  /* ============ CONCEPTO ============ */
+  .concept {
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .concept-card {
+    padding: 2.5rem 2rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .concept-card:hover {
+    transform: translateY(-8px);
+  }
+
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .concept-card:hover::before { width: 100%; }
+
+  .concept-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+  }
+
+  .concept-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .concept-card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  /* ============ COMPARISON ============ */
+  .comparison-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--ink);
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .comparison-wrap::before {
+    content: 'VS';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 3rem;
+    color: var(--accent);
+    background: var(--bg);
+    padding: 0.5rem 1rem;
+    z-index: 5;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    width: 80px; height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .comp-col {
+    padding: 3rem 2.5rem;
+    position: relative;
+  }
+
+  .comp-col:first-child {
+    background: var(--paper);
+    border-right: 1px solid var(--ink);
+  }
+
+  .comp-col:last-child {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .comp-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+  }
+
+  .comp-col h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .comp-col:last-child h3 { color: var(--paper); }
+  .comp-col:last-child h3 em { color: var(--accent); font-style: italic; }
+  .comp-col:first-child h3 em { color: var(--accent); font-style: italic; }
+
+  .comp-list { list-style: none; }
+
+  .comp-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .comp-col:last-child .comp-list li {
+    border-bottom: 1px solid rgba(250, 248, 244, 0.1);
+  }
+
+  .comp-list li:last-child { border-bottom: none; }
+
+  .comp-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    padding-top: 3px;
+  }
+
+  .comp-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .comp-col:first-child .comp-text { color: var(--ink-soft); }
+  .comp-col:last-child .comp-text { color: rgba(250, 248, 244, 0.75); }
+
+  .comp-examples {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--line);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .comp-col:last-child .comp-examples {
+    border-top: 1px dashed rgba(250, 248, 244, 0.2);
+    color: rgba(250, 248, 244, 0.6);
+  }
+
+  .comp-examples strong {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.7rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+  }
+
+  /* ============ STRUCTURE / FOLDERS ============ */
+  .structure {
+    background: var(--bg-deep);
+  }
+
+  .structure-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 5rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .file-tree {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    position: relative;
+    box-shadow: 0 30px 60px -20px rgba(20, 17, 15, 0.3);
+  }
+
+  .file-tree::before {
+    content: '● ● ●';
+    position: absolute;
+    top: 1rem; left: 1.25rem;
+    color: rgba(250, 248, 244, 0.3);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+  }
+
+  .file-tree-inner { margin-top: 2rem; }
+
+  .file-line {
+    padding: 0.4rem 0;
+    color: rgba(250, 248, 244, 0.7);
+    transition: color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .file-line:hover {
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .file-line .icon {
+    color: var(--accent);
+    margin-right: 0.5rem;
+  }
+
+  .file-line.folder { color: var(--paper); font-weight: 500; }
+  .file-line.indent { padding-left: 1.5rem; }
+
+  .file-line .comment {
+    color: rgba(250, 248, 244, 0.35);
+    font-style: italic;
+    margin-left: 0.5rem;
+  }
+
+  .structure-items { list-style: none; }
+
+  .structure-items li {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .structure-items li:last-child { border-bottom: none; }
+
+  .struct-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    padding-top: 4px;
+    font-weight: 500;
+  }
+
+  .struct-content h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .struct-content p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  /* ============ COMPARATIVE TABLE / ACTIVITY ============ */
+  .activity {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .activity .section-title { color: var(--paper); }
+  .activity .section-num { color: var(--accent); }
+
+  .activity-intro {
+    max-width: 600px;
+    color: rgba(250, 248, 244, 0.75);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 4rem;
+    margin-left: calc(80px + 2rem);
+  }
+
+  .vs-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .vs-card {
+    background: rgba(250, 248, 244, 0.03);
+    border: 1px solid rgba(250, 248, 244, 0.1);
+    padding: 2.5rem;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .vs-card:hover {
+    background: rgba(250, 248, 244, 0.06);
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .vs-card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(250, 248, 244, 0.1);
+  }
+
+  .vs-logo {
+    width: 56px; height: 56px;
+    background: var(--accent);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 1.6rem;
+    font-style: italic;
+  }
+
+  .vs-card h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .vs-card .vs-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(250, 248, 244, 0.5);
+    margin-top: 0.25rem;
+  }
+
+  .vs-section { margin-bottom: 1.5rem; }
+
+  .vs-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .vs-list { list-style: none; }
+
+  .vs-list li {
+    padding: 0.5rem 0;
+    color: rgba(250, 248, 244, 0.8);
+    font-size: 0.95rem;
+    display: flex;
+    gap: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .vs-list li::before {
+    content: '+';
+    color: var(--accent);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .vs-list.cons li::before {
+    content: '−';
+    color: rgba(250, 248, 244, 0.4);
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--bg);
+    padding: 4rem 2.5rem 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .footer-quote {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1.8rem;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    max-width: 480px;
+  }
+
+  .footer-quote span { color: var(--accent); }
+
+  .footer-col h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li {
+    padding: 0.3rem 0;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .footer-bottom {
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+
+  /* ============ SCROLL ANIMATIONS ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ============ MARQUEE ============ */
+  .marquee {
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    padding: 1.5rem 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 4rem;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+
+  .marquee-track span { display: flex; align-items: center; gap: 4rem; }
+  .marquee-track .dot-sep {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { gap: 1.25rem; font-size: 0.65rem; }
+    .hero { padding: 6rem 1.25rem 3rem; }
+    section { padding: 5rem 1.25rem; }
+    .section-header { grid-template-columns: 1fr; gap: 0.5rem; margin-bottom: 3rem; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-scroll { text-align: left; }
+    .concept-grid { grid-template-columns: 1fr; }
+    .comparison-wrap { grid-template-columns: 1fr; }
+    .comp-col:first-child { border-right: none; border-bottom: 1px solid var(--ink); }
+    .comparison-wrap::before { display: none; }
+    .structure-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .vs-cards { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; }
+    .hero-circle { display: none; }
+    .activity-intro { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="logo">Diseño<span>.</span>Web</div>
+  <ul class="nav-links">
+    <li><a href="#concepto">01 / Concepto</a></li>
+    <li><a href="#editores">02 / Editores</a></li>
+    <li><a href="#estructura">03 / Estructura</a></li>
+    <li><a href="#actividad">04 / Actividad</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-circle"></div>
+
+  <div class="hero-meta">
+    <span><span class="dot"></span>Trabajo Práctico II</span>
+    <span>Editores Web</span>
+    <span>2025</span>
+  </div>
+
+  <h1>
+    <span class="word">Diseñar</span>
+    <span class="word">la</span>
+    <span class="word">web.</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Una exploración sobre los editores web, sus diferencias fundamentales y la
+      organización profesional de proyectos. Donde el código se encuentra con el
+      diseño y las ideas se vuelven interfaces.
+    </p>
+    <div class="hero-scroll">
+      Desplazá para explorar
+      <span class="arrow">↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>HTML <span class="dot-sep">●</span> CSS <span class="dot-sep">●</span> JavaScript <span class="dot-sep">●</span> Editores Visuales <span class="dot-sep">●</span> Editores de Código <span class="dot-sep">●</span> Organización <span class="dot-sep">●</span> Estructura <span class="dot-sep">●</span></span>
+    <span>HTML <span class="dot-sep">●</span> CSS <span class="dot-sep">●</span> JavaScript <span class="dot-sep">●</span> Editores Visuales <span class="dot-sep">●</span> Editores de Código <span class="dot-sep">●</span> Organización <span class="dot-sep">●</span> Estructura <span class="dot-sep">●</span></span>
+  </div>
+</div>
+
+<!-- ============ CONCEPTO ============ -->
+<section id="concepto" class="concept">
+  <div class="section-header reveal">
+    <div class="section-num">/ 01</div>
+    <h2 class="section-title">
+      ¿Qué es un <em>editor web</em><br>y su entorno de trabajo?
+    </h2>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card reveal">
+      <svg class="concept-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="4" width="18" height="16" rx="1"/>
+        <line x1="3" y1="9" x2="21" y2="9"/>
+        <line x1="9" y1="9" x2="9" y2="20"/>
+      </svg>
+      <h3>Herramienta</h3>
+      <p>Un editor web es una herramienta que permite crear, modificar y gestionar páginas web. Es el espacio donde toma forma cada proyecto digital.</p>
+    </div>
+
+    <div class="concept-card reveal reveal-delay-1">
+      <svg class="concept-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polyline points="16 18 22 12 16 6"/>
+        <polyline points="8 6 2 12 8 18"/>
+      </svg>
+      <h3>Entorno</h3>
+      <p>Incluye la interfaz, las opciones de configuración, las vistas de código y diseño, y los paneles para gestionar archivos y recursos del proyecto.</p>
+    </div>
+
+    <div class="concept-card reveal reveal-delay-2">
+      <svg class="concept-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 3"/>
+      </svg>
+      <h3>Objetivo</h3>
+      <p>Facilitar la construcción de sitios web, ya sea escribiendo código directamente o utilizando herramientas visuales que aceleran el flujo de trabajo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDITORES VISUAL VS CODIGO ============ -->
+<section id="editores">
+  <div class="section-header reveal">
+    <div class="section-num">/ 02</div>
+    <h2 class="section-title">
+      Visual <em>vs.</em> Código.<br>Dos formas de construir.
+    </h2>
+  </div>
+
+  <div class="comparison-wrap reveal reveal-delay-1">
+
+    <div class="comp-col">
+      <div class="comp-tag">Tipo A</div>
+      <h3>Editores <em>visuales</em></h3>
+      <ul class="comp-list">
+        <li>
+          <span class="comp-label">Modo</span>
+          <span class="comp-text">Diseñar arrastrando y soltando elementos sobre el lienzo.</span>
+        </li>
+        <li>
+          <span class="comp-label">Uso</span>
+          <span class="comp-text">Intuitivos para principiantes. No requieren conocimientos profundos de programación.</span>
+        </li>
+        <li>
+          <span class="comp-label">Flexibilidad</span>
+          <span class="comp-text">Limitada a las opciones que el editor ofrece de fábrica.</span>
+        </li>
+      </ul>
+      <div class="comp-examples">
+        <strong>Ejemplos</strong>
+        Adobe Dreamweaver · Wix · WordPress (constructor visual)
+      </div>
+    </div>
+
+    <div class="comp-col">
+      <div class="comp-tag">Tipo B</div>
+      <h3>Editores de <em>código</em></h3>
+      <ul class="comp-list">
+        <li>
+          <span class="comp-label">Modo</span>
+          <span class="comp-text">Escribir manualmente el código HTML, CSS, JavaScript y más.</span>
+        </li>
+        <li>
+          <span class="comp-label">Uso</span>
+          <span class="comp-text">Mayor curva de aprendizaje, pero ofrecen control total sobre el resultado final.</span>
+        </li>
+        <li>
+          <span class="comp-label">Flexibilidad</span>
+          <span class="comp-text">Máxima. Se puede personalizar absolutamente todo el sitio.</span>
+        </li>
+      </ul>
+      <div class="comp-examples">
+        <strong>Ejemplos</strong>
+        Visual Studio Code · Sublime Text · Atom
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ESTRUCTURA ============ -->
+<section id="estructura" class="structure">
+  <div class="section-header reveal">
+    <div class="section-num">/ 03</div>
+    <h2 class="section-title">
+      Organización del<br><em>proyecto web.</em>
+    </h2>
+  </div>
+
+  <div class="structure-grid">
+    <div class="file-tree reveal">
+      <div class="file-tree-inner">
+        <div class="file-line folder"><span class="icon">▸</span>proyecto-web/</div>
+        <div class="file-line indent"><span class="icon">◆</span>index.html<span class="comment">// página inicial</span></div>
+        <div class="file-line indent folder"><span class="icon">▸</span>css/<span class="comment">// hojas de estilo</span></div>
+        <div class="file-line indent" style="padding-left: 3rem;"><span class="icon">◇</span>styles.css</div>
+        <div class="file-line indent folder"><span class="icon">▸</span>js/<span class="comment">// scripts</span></div>
+        <div class="file-line indent" style="padding-left: 3rem;"><span class="icon">◇</span>main.js</div>
+        <div class="file-line indent folder"><span class="icon">▸</span>img/<span class="comment">// imágenes</span></div>
+        <div class="file-line indent" style="padding-left: 3rem;"><span class="icon">◇</span>logo.svg</div>
+        <div class="file-line indent" style="padding-left: 3rem;"><span class="icon">◇</span>hero.jpg</div>
+        <div class="file-line indent folder"><span class="icon">▸</span>media/<span class="comment">// videos y audio</span></div>
+      </div>
+    </div>
+
+    <ul class="structure-items">
+      <li class="reveal">
+        <span class="struct-num">/01</span>
+        <div class="struct-content">
+          <h4>Carpetas principales</h4>
+          <p>Una estructura jerárquica clara con index.html como punto de partida, y subcarpetas separadas para estilos, scripts, imágenes y multimedia.</p>
+        </div>
+      </li>
+      <li class="reveal reveal-delay-1">
+        <span class="struct-num">/02</span>
+        <div class="struct-content">
+          <h4>Archivos HTML</h4>
+          <p>Contienen la estructura y el contenido de las páginas. Son el esqueleto sobre el que se construye toda la experiencia.</p>
+        </div>
+      </li>
+      <li class="reveal reveal-delay-2">
+        <span class="struct-num">/03</span>
+        <div class="struct-content">
+          <h4>Archivos CSS</h4>
+          <p>Definen el diseño visual: colores, tipografías, márgenes, espaciados y todo el lenguaje estético del sitio.</p>
+        </div>
+      </li>
+      <li class="reveal reveal-delay-3">
+        <span class="struct-num">/04</span>
+        <div class="struct-content">
+          <h4>Recursos multimedia</h4>
+          <p>Imágenes, videos, íconos y otros elementos que enriquecen la experiencia del usuario y dan vida al contenido.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ACTIVIDAD ============ -->
+<section id="actividad" class="activity">
+  <div class="section-header reveal">
+    <div class="section-num">/ 04</div>
+    <h2 class="section-title">
+      Actividad: comparar<br>dos <em>programas de diseño.</em>
+    </h2>
+  </div>
+
+  <p class="activity-intro reveal">
+    Investigación comparativa entre dos editores representativos de cada enfoque,
+    analizando sus ventajas y desventajas para diferentes contextos de proyecto.
+  </p>
+
+  <div class="vs-cards">
+
+    <div class="vs-card reveal">
+      <div class="vs-card-header">
+        <div class="vs-logo">W</div>
+        <div>
+          <h4>Wix</h4>
+          <div class="vs-sub">Editor visual</div>
+        </div>
+      </div>
+
+      <div class="vs-section">
+        <div class="vs-section-title">Ventajas</div>
+        <ul class="vs-list">
+          <li>Interfaz drag-and-drop muy intuitiva.</li>
+          <li>Plantillas profesionales listas para usar.</li>
+          <li>Hosting y dominio integrados.</li>
+          <li>Ideal para resultados rápidos sin programar.</li>
+        </ul>
+      </div>
+
+      <div class="vs-section">
+        <div class="vs-section-title">Desventajas</div>
+        <ul class="vs-list cons">
+          <li>Personalización limitada al editor.</li>
+          <li>Dependencia de la plataforma (no se exporta).</li>
+          <li>Rendimiento inferior frente a sitios optimizados.</li>
+          <li>Costos mensuales en sus planes premium.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vs-card reveal reveal-delay-1">
+      <div class="vs-card-header">
+        <div class="vs-logo">V</div>
+        <div>
+          <h4>Visual Studio Code</h4>
+          <div class="vs-sub">Editor de código</div>
+        </div>
+      </div>
+
+      <div class="vs-section">
+        <div class="vs-section-title">Ventajas</div>
+        <ul class="vs-list">
+          <li>Control total sobre el código del proyecto.</li>
+          <li>Gratuito y de código abierto.</li>
+          <li>Enorme ecosistema de extensiones.</li>
+          <li>Integración con Git y herramientas modernas.</li>
+        </ul>
+      </div>
+
+      <div class="vs-section">
+        <div class="vs-section-title">Desventajas</div>
+        <ul class="vs-list cons">
+          <li>Requiere saber HTML, CSS y JavaScript.</li>
+          <li>Curva de aprendizaje más pronunciada.</li>
+          <li>No incluye hosting ni vista previa visual directa.</li>
+          <li>Configuración inicial puede ser técnica.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-quote">
+      "Una buena <span>organización</span> es la diferencia entre un sitio que crece y uno que se rompe."
+    </div>
+    <div class="footer-col">
+      <h5>Contenido</h5>
+      <ul>
+        <li>Concepto de editor</li>
+        <li>Visual vs. código</li>
+        <li>Estructura de proyectos</li>
+        <li>Actividad comparativa</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Materia</h5>
+      <ul>
+        <li>Diseño Web</li>
+        <li>Trabajo Práctico II</li>
+        <li>Editores y entornos</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© Diseño Web — 2025</span>
+    <span>Trabajo Práctico II</span>
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth nav highlighting based on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 100;
+      if (window.scrollY >= top) current = section.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current ? 'var(--ink)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
